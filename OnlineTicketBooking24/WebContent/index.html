@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bus Booking System</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI;
+    background:#f4f7fb;
+}
+
+/* TOP BAR */
+.header{
+    background:#1f2a44;
+    color:white;
+    padding:18px;
+    font-size:24px;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* HERO SECTION */
+.hero{
+    text-align:center;
+    padding:40px;
+}
+
+.hero h1{
+    color:#1f2a44;
+}
+
+.bus-icon{
+    font-size:60px;
+}
+
+/* MENU CARDS */
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+}
+
+.card{
+    width:220px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card span{
+    font-size:35px;
+}
+
+/* FORM BOX */
+.container{
+    display:none;
+    width:380px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+input,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+button{
+    background:#1f2a44;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#111a2e;
+}
+
+.back{
+    background:gray;
+}
+</style>
+
+<script>
+function show(id){
+    document.getElementById("menu").style.display="none";
+    document.getElementById("book").style.display="none";
+    document.getElementById("cancel").style.display="none";
+    document.getElementById("view").style.display="none";
+
+    document.getElementById(id).style.display="block";
+}
+
+function back(){
+    document.getElementById("menu").style.display="flex";
+
+    document.getElementById("book").style.display="none";
+    document.getElementById("cancel").style.display="none";
+    document.getElementById("view").style.display="none";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="header">Bus Ticket Booking System</div>
+
+<div class="hero">
+    <div class="bus-icon">🚌</div>
+    <h1>Travel Smart. Book Easy.</h1>
+    <p>Simple and fast ticket booking system</p>
+</div>
+
+<!-- MENU -->
+<div class="menu" id="menu">
+
+    <div class="card" onclick="show('book')">
+        <span>🎟️</span>
+        <h3>Book Ticket</h3>
+    </div>
+
+    <div class="card" onclick="show('view')">
+        <span>📊</span>
+        <h3>View Bookings</h3>
+    </div>
+
+    <div class="card" onclick="show('cancel')">
+        <span>❌</span>
+        <h3>Cancel Ticket</h3>
+    </div>
+
+</div>
+
+<!-- BOOK -->
+<div class="container" id="book">
+<form action="BookingServlet" method="post">
+<input type="hidden" name="action" value="book">
+
+<input type="text" name="name" placeholder="Passenger Name" required>
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+<input type="text" name="source" placeholder="Source City" required>
+<input type="text" name="destination" placeholder="Destination City" required>
+<input type="number" name="seat" placeholder="Seat Number" required>
+
+<button>Book Ticket</button>
+</form>
+<button class="back" onclick="back()">Back</button>
+</div>
+
+<!-- CANCEL -->
+<div class="container" id="cancel">
+<form action="BookingServlet" method="post">
+<input type="hidden" name="action" value="cancel">
+
+<input type="text" name="mobile" placeholder="Mobile Number" required>
+<input type="number" name="seat" placeholder="Seat Number" required>
+
+<button>Cancel Ticket</button>
+</form>
+<button class="back" onclick="back()">Back</button>
+</div>
+
+<!-- VIEW -->
+<div class="container" id="view">
+<form action="BookingServlet" method="post">
+<input type="hidden" name="action" value="view">
+
+<button>View Bookings</button>
+</form>
+<button class="back" onclick="back()">Back</button>
+</div>
+
+</body>
+</html>
